@@ -11,12 +11,6 @@ using Musa.Shared.Setup.Services;
 
 namespace Musa.Services.Orders.Services;
 
-public interface ICreateOrderService
-{
-    Task<Result<CreateOrderResponse>> Execute(CreateOrderRequest createOrder,
-        CancellationToken cancellationToken = default(CancellationToken));
-}
-
 public class CreateOrderService : ICreateOrderService
 {
     private readonly IOrderRepository _orderRepository;
