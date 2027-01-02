@@ -1,5 +1,3 @@
-using Musa.Shared.Communication.Messages;
-
 namespace Musa.Shared.Communication.Consumer.Handler;
 
 public interface IMessageHandler

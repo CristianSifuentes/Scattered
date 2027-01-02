@@ -1,9 +1,3 @@
-using System.Net.Http.Json;
-using Musa.Services.Orders.BusinessLogic.Data.External;
-using Musa.Services.Products.Dtos;
-using Musa.Shared.Discovery;
-using Microsoft.Extensions.Caching.Distributed;
-
 namespace Musa.Services.Orders.BusinessLogic.Services.External;
 
 public interface IProductNameService

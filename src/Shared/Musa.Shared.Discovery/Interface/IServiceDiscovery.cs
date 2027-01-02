@@ -1,7 +1,3 @@
-using System.Text;
-using Consul;
-using Microsoft.Extensions.Caching.Memory;
-
 namespace Musa.Shared.Discovery;
 
 public interface IServiceDiscovery

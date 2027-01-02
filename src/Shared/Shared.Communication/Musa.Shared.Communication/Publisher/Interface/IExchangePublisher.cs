@@ -1,5 +1,3 @@
-using Musa.Shared.Communication.Messages;
-
 namespace Musa.Shared.Communication.Publisher;
 
 /// <summary>Publicar en un exchange elegido por llamada (un proceso con dos contextos, D20).</summary>

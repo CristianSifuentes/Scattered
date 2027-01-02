@@ -1,6 +1,3 @@
-using System.Runtime.Serialization;
-using Musa.Shared.EventSourcing.EventStores;
-
 namespace Musa.Shared.EventSourcing;
 
 public interface IAggregateRepository<TAggregate>

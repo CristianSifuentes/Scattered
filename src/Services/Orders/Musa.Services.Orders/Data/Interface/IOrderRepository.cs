@@ -1,6 +1,5 @@
 using Musa.Services.Orders.Aggregates;
 using Musa.Shared.EventSourcing;
-using Musa.Shared.EventSourcing.EventStores;
 
 namespace Musa.Services.Orders.Data;
 

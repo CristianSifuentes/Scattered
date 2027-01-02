@@ -1,9 +1,3 @@
-using Musa.Shared.Databases.MongoDb;
-using Microsoft.Extensions.Options;
-using MongoDB.Bson;
-using MongoDB.Bson.Serialization.Attributes;
-using MongoDB.Driver;
-
 namespace Musa.Services.Orders.BusinessLogic.Data.External;
 
 public interface IProductRepository

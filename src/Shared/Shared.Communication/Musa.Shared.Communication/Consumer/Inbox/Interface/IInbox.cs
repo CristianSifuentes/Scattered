@@ -1,5 +1,3 @@
-using System.Collections.Concurrent;
-
 namespace Musa.Shared.Communication.Consumer.Inbox;
 
 /// <summary>

@@ -1,12 +1,4 @@
 using Musa.Services.Products.Dtos;
-using Musa.Shared.Databases.MongoDb;
-using Microsoft.Extensions.Options;
-using System.Globalization;
-using MongoDB.Bson;
-using MongoDB.Bson.Serialization;
-using MongoDB.Bson.Serialization.Attributes;
-using MongoDB.Bson.Serialization.Serializers;
-using MongoDB.Driver;
 
 namespace Musa.Services.Products.BusinessLogic.DataAccess;
 

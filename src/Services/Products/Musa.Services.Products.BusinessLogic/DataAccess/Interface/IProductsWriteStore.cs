@@ -1,5 +1,4 @@
 using Musa.Services.Products.Dtos;
-using Microsoft.EntityFrameworkCore;
 using Musa.Shared.Communication.Outbox;
 
 namespace Musa.Services.Products.BusinessLogic.DataAccess;
