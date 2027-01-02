@@ -142,9 +142,11 @@ public class ServicioDePedidos(SalesDb db, IAggregateRepository<Order> pedidos, 
             return EnCurso();
         }
 
+        // SAGA, paso 1: aquí Sales le pide a Catalog que aparte el stock (llamada HTTP)
         ClienteDeCatalogo.Resultado reserva = await catalogo.Reservar(orderId, p.Lines, ct);
         if (reserva.Lineas is null)
         {
+            // SAGA: no se pudo apartar; aquí termina y no se crea ningún pedido
             await Olvidar(clave);
             return Error((int)reserva.Estado, reserva.Detalle ?? "No se pudo reservar el stock.",
                 reserva.Estado == HttpStatusCode.Conflict ? CodigosDeError.SinStock : null);
@@ -157,13 +159,15 @@ public class ServicioDePedidos(SalesDb db, IAggregateRepository<Order> pedidos, 
             foreach (LineaPedida l in p.Lines)
                 lineas.Add(new Linea(await Siguiente("OrderLineId_Sequence", ct), l.ProductId, l.Quantity, precios[l.ProductId]));
             Order pedido = Order.Crear(orderId, p, lineas, DateTime.UtcNow);
+            // SAGA, paso 2: aquí guarda el pedido en MongoDB, junto con el aviso OrderCreated que después sale por RabbitMQ
             await pedidos.SaveAsync(pedido, Integracion(pedido).ToEventStoreEntry(), ct);
             return Results.Created($"/api/sales/orders/{orderId}", PedidoRespuesta.De(pedido));
         }
         catch
         {
+            // SAGA, compensación: algo falló después de apartar; aquí le pide a Catalog que devuelva el stock
             await catalogo.Liberar(orderId);   // compensación (D5)
-            await Olvidar(clave);
+            await Olvidar(clave);              // olvida la clave para que se pueda volver a intentar
             throw;
         }
     }
@@ -269,18 +273,22 @@ public class CambiosDeEstado(IAggregateRepository<Order> pedidos, ISerializer se
     public Task<IResult> Completar(int id, CancellationToken ct) =>
         Cambiar(id, (o, t) => o.Completar(t), (o, t) => new Contrato.OrderCompleted(o.OrderId, t), ct);
 
+    // SAGA, cancelar: aquí se cancela el pedido. Sales guarda OrderCancelled y Catalog, al recibir el aviso, devuelve el stock
     public Task<IResult> Cancelar(int id, Cancelacion c, CancellationToken ct) =>
         Cambiar(id, (o, t) => o.Cancelar(c.Reason, t), (o, t) => new Contrato.OrderCancelled(o.OrderId, t, o.Reason!), ct);
 
     private async Task<IResult> Cambiar<T>(int id, Func<Order, DateTime, (int Estado, string Error)?> transicion,
         Func<Order, DateTime, T> integracion, CancellationToken ct) where T : notnull
     {
+        // 1. Cargar: lee los eventos y reconstruye el pedido
         if (await pedidos.GetByIdOrDefaultAsync(IdDePedido.AGuid(id), ct) is not { } pedido)
             return Results.Problem(statusCode: 404, title: $"No existe el pedido {id}");
         DateTime ahora = DateTime.UtcNow;
+        // 2. Aplicar: aquí paga, despacha, completa o cancela; si el estado no lo permite, responde 409
         if (transicion(pedido, ahora) is { } error) return Results.Problem(statusCode: error.Estado, title: error.Error);
         try
         {
+            // 3. Guardar: aquí guarda el evento nuevo (por ejemplo, OrderCancelled) junto con su aviso para RabbitMQ
             await pedidos.SaveAsync(pedido, OutboxMessage.Integration(integracion(pedido, ahora), ServicioDePedidos.Clave<T>(), serializer).ToEventStoreEntry(), ct);
         }
         catch (Exception ex) when (ex is System.Data.DBConcurrencyException || ex.GetType().Name == "MongoWriteException")

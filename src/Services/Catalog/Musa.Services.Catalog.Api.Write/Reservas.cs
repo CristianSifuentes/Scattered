@@ -59,6 +59,7 @@ public class ServicioDeReservas(CatalogDb db, ISerializer serializer, IOptions<R
             var lineas = new List<LineaReservada>();
             foreach (ReservationLineRequest linea in pedido.Lines.OrderBy(l => l.ProductId))
             {
+                // SAGA, paso 1: aquí aparta el stock (resta la cantidad); la reserva queda Pending
                 (int anterior, int nuevo, decimal precio)? fila = await Mover(transaccion, linea.ProductId, -linea.Quantity);
                 if (fila is null)
                 {
@@ -96,6 +97,7 @@ public class ServicioDeReservas(CatalogDb db, ISerializer serializer, IOptions<R
 
             foreach (ReservationLine linea in await db.ReservationLines.Where(l => l.OrderId == orderId).OrderBy(l => l.ProductId).ToListAsync())
             {
+                // SAGA, compensación: aquí devuelve el stock (suma la cantidad que se había apartado)
                 (int anterior, int nuevo, decimal precio)? fila = await Mover(transaccion, linea.ProductId, +linea.Quantity, soloActivos: false);
                 if (fila is not null)
                     db.Outbox.Add(Escrituras.Mensaje(new StockChanged(linea.ProductId, fila.Value.anterior, fila.Value.nuevo,
@@ -122,6 +124,7 @@ public class ServicioDeReservas(CatalogDb db, ISerializer serializer, IOptions<R
             db.ChangeTracker.Clear();
             await using (IDbContextTransaction transaccion = await db.Database.BeginTransactionAsync(IsolationLevel.ReadCommitted))
             {
+                // SAGA, paso 3: aquí confirma la reserva (Pending → Confirmed); el stock no cambia, ya se había apartado
                 int confirmadas = await db.Reservations.Where(r => r.OrderId == orderId && r.Status == Estados.Pending)
                     .ExecuteUpdateAsync(x => x.SetProperty(r => r.Status, Estados.Confirmed));
                 if (confirmadas == 1) { await transaccion.CommitAsync(); return "Confirmada"; }
@@ -169,6 +172,7 @@ public class ServicioDeReservas(CatalogDb db, ISerializer serializer, IOptions<R
         List<int> vencidas = await db.Reservations.AsNoTracking()
             .Where(r => r.Status == Estados.Pending && r.ExpiresUtc <= ahoraUtc).Select(r => r.OrderId).ToListAsync();
         int liberadas = 0;
+        // SAGA, plan de respaldo: nadie confirmó a tiempo; aquí la reserva vence y se devuelve el stock
         foreach (int orderId in vencidas)
             if (await Liberar(orderId, Estados.Expired)) liberadas++;
         return liberadas;
@@ -251,6 +255,7 @@ public class EventosDeVentas(IServiceScopeFactory scopes) :
     IIntegrationMessageHandler<Musa.Contracts.Sales.OrderCreated>, IIntegrationMessageHandler<Musa.Contracts.Sales.OrderCancelled>,
     IIntegrationMessageHandler<Musa.Contracts.Sales.OrderFailed>
 {
+    // SAGA, paso 3: aquí Catalog se entera por RabbitMQ de que el pedido se creó, y confirma la reserva
     public async Task Handle(IntegrationMessage<Musa.Contracts.Sales.OrderCreated> m, CancellationToken ct = default)
     {
         using IServiceScope scope = scopes.CreateScope();
@@ -259,6 +264,7 @@ public class EventosDeVentas(IServiceScopeFactory scopes) :
         if (resultado is not "Confirmada") Console.Error.WriteLine($"[reservas] pedido {m.Content.OrderId}: {resultado}");
     }
 
+    // SAGA, compensación: aquí Catalog se entera por RabbitMQ de que el pedido se canceló o falló, y devuelve el stock
     public Task Handle(IntegrationMessage<Musa.Contracts.Sales.OrderCancelled> m, CancellationToken ct = default) => Liberar(m.Content.OrderId);
     public Task Handle(IntegrationMessage<Musa.Contracts.Sales.OrderFailed> m, CancellationToken ct = default) => Liberar(m.Content.OrderId);
 
