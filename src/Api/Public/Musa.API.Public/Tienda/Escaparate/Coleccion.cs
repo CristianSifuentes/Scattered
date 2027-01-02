@@ -1,14 +1,5 @@
 namespace Musa.API.Public.Tienda;
 
-// Lo que la tienda lee de cada servicio: solo los campos que usa.
-public record ProductoDeCatalogo(int ProductId, string ProductCode, string Name, int CategoryId, decimal Price, int Stock, bool IsActive);
-public record CategoriaDeCatalogo(int CategoryId, string Name);
-public record PaisDeOrganizacion(int CountryId, string CountryCode, string Name, bool IsActive);
-
-/// <summary>Una pieza tal como la ve un comprador. La ficha y la imagen las pone musa-online, por código (D40).</summary>
-public record Pieza(string Code, string Name, string Category, decimal Price, int Stock);
-public record PaisDeEnvio(int Id, string Name);
-
 /// <summary>
 /// R-coleccion (D38): la tienda enseña y vende solo las piezas de esta lista, la de su configuración. Todo lo demás, también lo
 /// original de SQLDeep (D29), responde como si no existiera.
