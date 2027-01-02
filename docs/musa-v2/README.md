@@ -33,6 +33,7 @@ El trabajo sigue el *Plan estratégico FDE* (v4 desde el 29/12/2026, `Plan-estra
 | Nueva intención · Una carpeta por componente | [Los archivos de cada componente, juntos](22-una-carpeta-por-componente.md) | **Construida** el 31/12/2026 (D50) |
 | Nueva intención · Lint | [Revisar el código al escribirlo](23-lint.md) | **Construida** el 31/12/2026 (D51) |
 | Nueva intención · Signal Forms | [Todos los formularios con señales](24-signal-forms.md) | **Construida** el 31/12/2026 (D52 a D54) |
+| Nueva intención · SQL Server en lugar de MySQL | [Lo que usa MySQL pasa a SQL Server](25-mysql-a-sql-server.md) | Estación 1 **propuesta** el 31/12/2026 |
 | Nueva intención · CQRS en el catálogo | [Leer y escribir por separado, y medir si compensa](26-cqrs-catalogo.md) | **Construida y medida** el 01/01/2027 (D55 a D59): Q1 a Q8 en verde, resultado aceptado |
 | Nueva intención · Un archivo por tipo | [Cada clase en un archivo con su nombre](27-un-archivo-por-tipo.md) | **Construida y verificada** el 02/01/2027: resultado aceptado |
 | Nueva intención · Interfaces | [Cada interfaz en su archivo, dentro de `Interface/`](28-interfaces-en-su-archivo.md) | **Construida y verificada** el 02/01/2027: resultado aceptado |
