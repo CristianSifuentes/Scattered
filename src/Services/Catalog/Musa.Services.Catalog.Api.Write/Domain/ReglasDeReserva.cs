@@ -3,9 +3,6 @@ namespace Musa.Services.Catalog.Domain;
 // Reservas de stock (paso 4.3, D5): la parte pura. La atomicidad la garantiza la base (un UPDATE condicional por línea, en
 // una transacción); aquí, lo que se decide sin base: si la petición es válida y si una reserva venció.
 
-public record ReservationLineRequest(int ProductId, int Quantity);
-public record ReservationRequest(int OrderId, List<ReservationLineRequest> Lines);
-
 public static class ReglasDeReserva
 {
     public static Dictionary<string, string[]> Validar(ReservationRequest r)
@@ -39,9 +36,4 @@ public static class ReglasDeReserva
 
     /// <summary>Se puede liberar mientras retiene stock: pendiente o confirmada (cancelar un pedido devuelve el stock).</summary>
     public static bool RetieneStock(string status) => status is Estados.Pending or Estados.Confirmed;
-}
-
-public static class Estados
-{
-    public const string Pending = "Pending", Confirmed = "Confirmed", Released = "Released", Expired = "Expired";
 }
