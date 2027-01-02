@@ -4,12 +4,6 @@ namespace Musa.Services.Catalog.Domain;
 // Regla R-codigo-precio-stock (spec §4): código de producto obligatorio (y único: eso lo garantiza la base, UQ), nombre
 // obligatorio, precio y stock ≥ 0; un ajuste de stock nunca deja un negativo y siempre lleva motivo.
 
-public record NewProduct(string ProductCode, string Name, int CategoryId, decimal Price, int Stock, string? Description);
-public record ProductDetails(string ProductCode, string Name, int CategoryId, string? Description);
-public record NewPrice(decimal Price);
-public record StockAdjustment(int Delta, string Reason);
-public record NewCategory(string Name, string? Description);
-
 /// <summary>Errores por campo, en la forma de ProblemDetails (ValidationProblem). Vacío = válido.</summary>
 public static class Reglas
 {
