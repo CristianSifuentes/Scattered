@@ -2,7 +2,7 @@
 
 [← Musa v2](README.md) · [Un archivo por tipo](27-un-archivo-por-tipo.md) · Plan FDE v8
 
-**Estado:** estaciones 1 y 4 **firmadas por Cristian Sifuentes el 02/01/2027**, con un cambio suyo en la decisión 1. En construcción.
+**Estado:** estaciones 1 y 4 **firmadas por Cristian Sifuentes el 02/01/2027**, con un cambio suyo en la decisión 1. Construida y verificada el mismo día en `features/interfaces`. El [resultado](#resultado) espera su aceptación.
 
 ## Estación 1 · Intención
 
@@ -92,3 +92,17 @@ Orders/Services/                   Orders/Services/
     (interfaz + clase)             │   └── IOrderPaidService.cs   qué promete
                                    └── OrderPaidService.cs        cómo lo hace
 ```
+
+## Resultado
+
+Medido el 02/01/2027. Un commit por proyecto, y uno final que quita los `using` sobrantes.
+
+| Criterio | Antes | Después |
+|---|---|---|
+| Interfaces que comparten archivo con otro tipo de distinto nombre | 34 declaraciones | **0**, salvo las 2 que se quedan (una anidada y una de prueba) |
+| Archivos en carpetas `Interface/` | 0 | 38 |
+| Archivos `.cs` del repositorio | 285 | 318: los 33 previstos |
+| Tipos compilados de los 33 proyectos, con sus miembros | 372 | 372, **lista idéntica** |
+| Pruebas | 337 de 337 | 337 de 337, sin modificar ninguna |
+| Compilación | 0 errores, 1 aviso | 0 errores, el mismo aviso |
+| Verificación completa (`verificar.sh`) | 9 de 9 | 9 de 9 en verde |
