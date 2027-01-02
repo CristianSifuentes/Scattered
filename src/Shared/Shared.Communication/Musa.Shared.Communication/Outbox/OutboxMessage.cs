@@ -38,11 +38,3 @@ public sealed class OutboxMessage
         CreatedUtc = DateTime.UtcNow
     };
 }
-
-/// <summary>Dónde vive el outbox de un servicio: en su base, junto a sus datos.</summary>
-public interface IOutboxStore
-{
-    Task<IReadOnlyList<OutboxMessage>> Pending(int max, CancellationToken cancellationToken = default);
-    Task MarkPublished(string id, CancellationToken cancellationToken = default);
-    Task MarkFailedAttempt(string id, CancellationToken cancellationToken = default);
-}
