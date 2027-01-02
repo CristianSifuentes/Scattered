@@ -5,12 +5,6 @@ using MongoDB.Driver;
 
 namespace Musa.Shared.Databases.MongoDb;
 
-public interface IMongoDbConnectionProvider
-{
-    MongoUrl GetMongoUrl();
-    string GetMongoConnectionString();
-}
-
 public class MongoDbConnectionProvider : IMongoDbConnectionProvider
 {
     /// <summary>Clave de la caché compartida por el proceso (D26): el proveedor sigue Scoped, la cadena no.</summary>
