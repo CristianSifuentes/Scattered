@@ -1,16 +1,8 @@
-﻿using System.Text;
+using System.Text;
 using Consul;
 using Microsoft.Extensions.Caching.Memory;
 
 namespace Musa.Shared.Discovery;
-
-public record  DiscoveryData(string Server, int Port);
-
-public interface IServiceDiscovery
-{
-    Task<string> GetFullAddress(string serviceKey, CancellationToken cancellationToken = default);
-    Task<DiscoveryData> GetDiscoveryData(string serviceKey, CancellationToken cancellationToken = default);
-}
 
 public class ConsulServiceDiscovery : IServiceDiscovery
 {
@@ -74,4 +66,3 @@ public class ConsulServiceDiscovery : IServiceDiscovery
         _cache.Set(serviceKey, serviceAddress);
     }
 }
-
