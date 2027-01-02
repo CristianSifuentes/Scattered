@@ -5,11 +5,6 @@ using Musa.Shared.Serialization;
 
 namespace Musa.Services.Products.BusinessLogic.UseCases;
 
-public interface IUpdateProductDetails
-{
-    Task<bool> Execute(int id, ProductDetails productDetails);
-}
-
 public class UpdateProductDetails : IUpdateProductDetails
 {
     private readonly IProductsWriteStore _writeStore;

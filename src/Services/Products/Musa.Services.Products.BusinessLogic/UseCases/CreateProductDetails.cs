@@ -6,12 +6,6 @@ using Musa.Shared.Discovery;
 
 namespace Musa.Services.Products.BusinessLogic.UseCases;
 
-
-public interface ICreateProductDetails
-{
-    Task<CreateProductResponse> Execute(CreateProductRequest productRequest);
-}
-
 public class CreateProductDetails : ICreateProductDetails
 {
     private readonly IProductsWriteStore _writeStore;
@@ -45,34 +39,4 @@ public class CreateProductDetails : ICreateProductDetails
 
         return new CreateProductResponse($"{getUrl}/product/{productId}");
     }
-}
-
-public record CreateProductResponse(string Url);
-
-
-
-
-
-//The following two interfaces represent the two services that our product creation depends on.
-//Note: we will see sagas in the future.
-public interface IStockApi
-{
-    Task<bool> AddStockToProduct(int id, int stock)
-    {
-        return Task.FromResult(true);
-    }
-}
-
-public interface IWarehouseApi
-{
-    Task<bool> ModifySalesPrice(int id, decimal price)
-    {
-        return Task.FromResult(true);
-    }
-    
-}
-
-public class ProductsDependencyFakeType : IWarehouseApi, IStockApi
-{
-    //This is a fake type for the DI
 }
