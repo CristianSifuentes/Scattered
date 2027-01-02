@@ -2,7 +2,7 @@
 
 [← Musa v2](README.md) · [Decisiones](04-decisiones.md) · Plan FDE v8
 
-**Estado:** estación 1 y decisiones de la estación 4 **firmadas por Cristian Sifuentes el 02/01/2027**. En construcción.
+**Estado:** estación 1 y decisiones de la estación 4 **firmadas por Cristian Sifuentes el 02/01/2027**. Construida y verificada el mismo día en `features/un-archivo-por-tipo`. El [resultado](#resultado) espera su aceptación.
 
 ## Estación 1 · Intención
 
@@ -113,3 +113,21 @@ Musa.Services.Sales/
 ├── Data/         PedidoFila · LineaFila · ClaveDeIdempotencia
 └── Health/       BaseDeVentas
 ```
+
+## Resultado
+
+Medido el 02/01/2027. Un commit por archivo partido, y uno final que quita los `using` sobrantes.
+
+| Criterio | Antes | Después |
+|---|---|---|
+| Archivos con varios tipos en Sales, Catalog, Customers y la tienda | 20 | **0** |
+| Archivos con varios tipos en todo el repositorio | 69 | 49: los 4 de contratos (decisión 3) y 45 de la segunda vuelta |
+| Tipos compilados de los cinco proyectos, con sus miembros | 136 | 136, **lista idéntica** |
+| Pruebas | 337 de 337 | 337 de 337, sin modificar ninguna |
+| Compilación | 0 errores, 1 aviso | 0 errores, el mismo aviso |
+| Verificación completa (`verificar.sh`) | No se midió antes | 9 de 9 en verde, con 101 flujos y 89 ejercicios |
+
+- El repositorio pasa de 186 a **285 archivos `.cs`**: 99 más.
+- De Sales, Catalog, Customers y la tienda, el archivo más largo era `Pedidos.cs`, con 398 líneas. Ahora es `Escrituras.cs`, con 205, que ya tenía un solo tipo: partirlo es del nivel 2.
+- Con cada archivo partido se comprobó que las líneas de código eran las mismas, que compilaba y que sus pruebas sin servicios pasaban. Las que necesitan a Musa encendida se corrieron al principio y al final.
+- `Seguimiento.cs` ya tenía un solo tipo; se movió a la carpeta `Tienda/Seguimiento` con los otros dos del seguimiento.

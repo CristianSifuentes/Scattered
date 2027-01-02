@@ -1,0 +1,56 @@
+{
+ "herramienta": "verificar",
+ "fecha_utc": "2027-01-02T14:35:47Z",
+ "commit": "e4de167",
+ "rama": "features/un-archivo-por-tipo",
+ "arbol_limpio": false,
+ "dotnet_sdk": "11.0.101",
+ "resultado": "OK",
+ "funciones": [
+  {
+   "nombre": "No disrupción (100 flujos)",
+   "ok": true,
+   "resultado": "Resultado: 101/101 OK"
+  },
+  {
+   "nombre": "Pruebas unitarias",
+   "ok": true,
+   "resultado": "337/337 pruebas en 9 proyectos"
+  },
+  {
+   "nombre": "Memoria (núcleo ≤ 3 GB)",
+   "ok": true,
+   "resultado": "Resultado: OK, el núcleo usa 2555.9 de 3072 MiB; los procesos .NET, 2160 de 2560"
+  },
+  {
+   "nombre": "Datos fieles por tabla",
+   "ok": true,
+   "resultado": "Resultado: 16/16 tablas iguales a la referencia"
+  },
+  {
+   "nombre": "Datos fieles: 89 ejercicios",
+   "ok": true,
+   "resultado": "Resultado: 89/89 iguales (musa_referencia contra musa_reportes)"
+  },
+  {
+   "nombre": "Fronteras de contexto",
+   "ok": true,
+   "resultado": "Resultado: 41/41 comprobaciones como se esperaba"
+  },
+  {
+   "nombre": "Puerta exterior del gateway",
+   "ok": true,
+   "resultado": "Resultado: 161/161 como se esperaba"
+  },
+  {
+   "nombre": "Solo en esta Mac",
+   "ok": true,
+   "resultado": "Resultado: 66 puertos solo en esta Mac"
+  },
+  {
+   "nombre": "Cada regla con su prueba",
+   "ok": true,
+   "resultado": "Resultado: 47/47 reglas activas con prueba"
+  }
+ ]
+}
