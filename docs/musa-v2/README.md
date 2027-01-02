@@ -35,7 +35,7 @@ El trabajo sigue el *Plan estratégico FDE* (v4 desde el 29/12/2026, `Plan-estra
 | Nueva intención · Signal Forms | [Todos los formularios con señales](24-signal-forms.md) | **Construida** el 31/12/2026 (D52 a D54) |
 | Nueva intención · CQRS en el catálogo | [Leer y escribir por separado, y medir si compensa](26-cqrs-catalogo.md) | **Construida y medida** el 01/01/2027 (D55 a D59): Q1 a Q8 en verde, resultado aceptado |
 | Nueva intención · Un archivo por tipo | [Cada clase en un archivo con su nombre](27-un-archivo-por-tipo.md) | **Construida y verificada** el 02/01/2027: resultado aceptado |
-| Nueva intención · Interfaces | [Cada interfaz en su archivo, dentro de `Interface/`](28-interfaces-en-su-archivo.md) | **Construida y verificada** el 02/01/2027; resultado por aceptar |
+| Nueva intención · Interfaces | [Cada interfaz en su archivo, dentro de `Interface/`](28-interfaces-en-su-archivo.md) | **Construida y verificada** el 02/01/2027: resultado aceptado |
 
 ### Qué está demostrado hoy
 Lo comprobado, lo estimado y lo pendiente, por separado (regla del plan v4). Cada fila comprobada tiene su archivo en `tools/verificacion/evidencia/` (`evidencia.sh resumen`). Actualizada el 30/12/2026.

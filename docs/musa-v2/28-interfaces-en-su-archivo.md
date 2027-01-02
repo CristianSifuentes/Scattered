@@ -2,7 +2,7 @@
 
 [← Musa v2](README.md) · [Un archivo por tipo](27-un-archivo-por-tipo.md) · Plan FDE v8
 
-**Estado:** estaciones 1 y 4 **firmadas por Cristian Sifuentes el 02/01/2027**, con un cambio suyo en la decisión 1. Construida y verificada el mismo día en `features/interfaces`. El [resultado](#resultado) espera su aceptación.
+**Estado:** estaciones 1 y 4 **firmadas por Cristian Sifuentes el 02/01/2027**, con un cambio suyo en la decisión 1. Construida y verificada el mismo día en `features/interfaces`. [Resultado](#resultado) aceptado por él el mismo día.
 
 ## Estación 1 · Intención
 
