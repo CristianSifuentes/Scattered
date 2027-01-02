@@ -1,7 +1,5 @@
 namespace Musa.API.Public;
 
-public enum Acceso { Ninguno, Operador, Comprador }
-
 /// <summary>
 /// Los dos códigos de la puerta exterior (D35 y D37, R-puerta-de-la-tienda): el que se escribe decide qué se abre. El de
 /// operador, Musa Web y las rutas del panel; el de comprador, solo la tienda. Si falta uno o son iguales, la tienda está
