@@ -1,6 +1,3 @@
-using System.Text.RegularExpressions;
-using Musa.Shared.EventSourcing;
-
 namespace Musa.Services.Sales.Domain;
 
 /// <summary>Los filtros de la lista de pedidos (D30). Los días son UTC, como OrderDate, y los dos extremos entran.</summary>

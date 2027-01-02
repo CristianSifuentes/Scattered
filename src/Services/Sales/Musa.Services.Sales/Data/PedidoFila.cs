@@ -1,6 +1,3 @@
-using Microsoft.EntityFrameworkCore;
-using Musa.Services.Sales.Copias;
-
 namespace Musa.Services.Sales;
 
 /// <summary>dbo.Orders: la proyección con las columnas de SQLDeep (Pedidos) + envío y número de guía.</summary>

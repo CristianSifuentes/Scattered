@@ -1,5 +1,4 @@
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Diagnostics.HealthChecks;
 using Musa.Services.Sales;
 using MongoDB.Bson.Serialization;
 using Musa.Services.Sales.Copias;

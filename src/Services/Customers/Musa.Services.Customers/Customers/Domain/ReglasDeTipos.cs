@@ -1,7 +1,3 @@
-using Microsoft.EntityFrameworkCore;
-using Musa.Contracts.Customers;
-using Musa.Contracts.Organization;
-
 namespace Musa.Services.Customers.Customers;
 
 /// <summary>Regla R-datos-de-tipo: nombre obligatorio y los largos de la base.</summary>

@@ -1,4 +1,3 @@
-using Microsoft.EntityFrameworkCore;
 using Musa.Contracts.Catalog;
 using Musa.Services.Catalog.Data;
 

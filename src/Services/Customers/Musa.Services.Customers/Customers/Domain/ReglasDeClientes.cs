@@ -1,7 +1,3 @@
-using Microsoft.EntityFrameworkCore;
-using Musa.Contracts.Customers;
-using Musa.Contracts.Organization;
-
 namespace Musa.Services.Customers.Customers;
 
 /// <summary>Reglas puras de Customers (spec §4: emails únicos; nombres y ciudad obligatorios). Nunca se borra (spec §10).</summary>

@@ -1,6 +1,3 @@
-using Microsoft.EntityFrameworkCore;
-using Musa.Contracts.Catalog;
-using Musa.Contracts.Customers;
 using Musa.Contracts.Organization;
 
 namespace Musa.Services.Sales.Copias;

@@ -1,6 +1,3 @@
-using Microsoft.EntityFrameworkCore;
-using Musa.Shared.Communication.Outbox;
-
 namespace Musa.Services.Catalog.Data;
 
 /// <summary>Un ajuste manual aceptado, con su motivo (D33). Solo se agrega: no se edita ni se borra.</summary>

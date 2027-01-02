@@ -1,11 +1,4 @@
-using System.Data;
-using System.Data.Common;
-using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Storage;
 using Microsoft.Extensions.Options;
-using Musa.Contracts.Catalog;
-using Musa.Services.Catalog.Data;
-using Musa.Services.Catalog.Domain;
 
 namespace Musa.Services.Catalog;
 

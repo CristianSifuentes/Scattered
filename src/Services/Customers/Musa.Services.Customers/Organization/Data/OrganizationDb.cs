@@ -1,5 +1,4 @@
 using Microsoft.EntityFrameworkCore;
-using Musa.Contracts.Organization;
 
 namespace Musa.Services.Customers.Organization;
 

@@ -1,6 +1,3 @@
-using System.Text.RegularExpressions;
-using Musa.Shared.EventSourcing;
-
 namespace Musa.Services.Sales.Domain;
 
 /// <summary>D8: el OrderId entero de Musa y el Guid del event store, con una correspondencia fija de ida y vuelta.</summary>

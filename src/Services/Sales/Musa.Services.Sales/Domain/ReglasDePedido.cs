@@ -1,6 +1,3 @@
-using System.Text.RegularExpressions;
-using Musa.Shared.EventSourcing;
-
 namespace Musa.Services.Sales.Domain;
 
 // Dominio de Sales (paso 6.2): reglas PURAS, sin base de datos, sin RabbitMQ y sin HTTP (estación 6, sección 1).

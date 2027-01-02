@@ -1,6 +1,3 @@
-using System.Security.Cryptography;
-using System.Text.Json;
-
 namespace Musa.API.Public.Tienda;
 
 /// <summary>Lo que envía un comprador invitado (spec §3). ExpectedTotal es el total que vio en pantalla.</summary>

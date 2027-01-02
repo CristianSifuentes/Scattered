@@ -1,5 +1,3 @@
-using static Musa.Shared.Discovery.DiscoveryServices;
-
 namespace Musa.API.Public.Tienda;
 
 /// <summary>Tras un fallo de Catalog.Api.Read, no se le pregunta durante un rato: sin esto, cada visita esperaría al que no responde.</summary>

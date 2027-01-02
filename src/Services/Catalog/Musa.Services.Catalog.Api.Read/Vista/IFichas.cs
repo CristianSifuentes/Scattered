@@ -1,10 +1,3 @@
-using Microsoft.Extensions.Options;
-using MongoDB.Bson;
-using MongoDB.Bson.Serialization.Attributes;
-using MongoDB.Driver;
-using Musa.Contracts.Catalog;
-using Musa.Shared.Databases.MongoDb;
-
 namespace Musa.Services.Catalog.Api.Read;
 
 /// <summary>Dónde viven las fichas. Una interfaz para probar la regla de la versión sin MongoDB.</summary>

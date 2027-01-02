@@ -1,5 +1,3 @@
-using Microsoft.Extensions.Diagnostics.HealthChecks;
-using Musa.Services.Customers;
 using Musa.Services.Customers.Customers;
 using Musa.Services.Customers.Organization;
 using Musa.Shared.Communication.Outbox;

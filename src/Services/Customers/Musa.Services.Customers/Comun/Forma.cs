@@ -1,7 +1,3 @@
-using Microsoft.Data.SqlClient;
-using Microsoft.EntityFrameworkCore;
-using Musa.Shared.Communication.Outbox;
-
 namespace Musa.Services.Customers;
 
 /// <summary>Validaciones de forma comunes (puras). Devuelven errores por campo, como ValidationProblem.</summary>

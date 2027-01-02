@@ -1,6 +1,3 @@
-using Microsoft.EntityFrameworkCore;
-using Musa.Shared.Communication.Outbox;
-
 namespace Musa.Services.Catalog.Data;
 
 public class Product
