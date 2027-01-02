@@ -1,6 +1,5 @@
 using Musa.Services.Subscriptions.Dtos;
 
-
 namespace Musa.Services.Subscriptions.Consumer.Handler;
 
 public class SubscriptionHandler : IIntegrationMessageHandler<SubscriptionDto>
@@ -17,17 +16,4 @@ public class SubscriptionHandler : IIntegrationMessageHandler<SubscriptionDto>
        Console.WriteLine($"Email {message.Content.Email} successfully subscribed. y la dependencia es {result}");
        return Task.CompletedTask;
     }
-}
-
-public interface IDependenciaTest
-{
-    int Execute();
-}
-
-public class DependenciaTest : IDependenciaTest
-{
-    public int Execute()
-    {
-        return 1;
-    }   
 }
