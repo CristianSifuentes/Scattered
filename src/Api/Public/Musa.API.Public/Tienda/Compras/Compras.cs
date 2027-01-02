@@ -3,13 +3,6 @@ using static Musa.Shared.Discovery.DiscoveryServices;
 
 namespace Musa.API.Public.Tienda;
 
-public record PedidoCreado(int OrderId, string Status, decimal Total, string Signature);
-public record LineaDeSeguimiento(string Code, string Name, int Quantity, decimal UnitPrice);
-
-/// <summary>Lo que ve quien tiene el enlace: ni el correo ni la calle, porque un enlace se puede reenviar.</summary>
-public record PedidoSeguido(int OrderId, DateTime OrderDate, string Status, decimal Total, string City, string Country, string? TrackingNumber,
-    List<LineaDeSeguimiento> Lines);
-
 /// <summary>
 /// La compra de un invitado en una sola petición (D38): 1) valida; 2) busca al cliente por su correo o lo crea; 3) pide el pedido
 /// a Sales, y si aún no conoce al cliente —se entera por un evento— insiste; 4) si el total no es el que vio el comprador, lo
