@@ -1,0 +1,24 @@
+{
+  // Adjuntarse a los servicios que ya levantó tools/verificacion/levantar.sh (no los arranca).
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Adjuntar a Sales",
+      "type": "coreclr",
+      "request": "attach",
+      "processName": "Musa.Services.Sales"
+    },
+    {
+      "name": "Adjuntar a Catalog (Write)",
+      "type": "coreclr",
+      "request": "attach",
+      "processName": "Musa.Services.Catalog.Api.Write"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Saga: Sales + Catalog",
+      "configurations": ["Adjuntar a Sales", "Adjuntar a Catalog (Write)"]
+    }
+  ]
+}
